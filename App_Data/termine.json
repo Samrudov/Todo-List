@@ -1,0 +1,194 @@
+[
+  {
+    "Id": 1,
+    "Titel": "Flug buchen",
+    "Datum": "2025-05-25T00:00:00",
+    "Beschreibung": "Flug nach Spanien f\u00FCr den Sommerurlaub reservieren.",
+    "IsCompleted": false,
+    "Kategorie": "Urlaub"
+  },
+  {
+    "Id": 2,
+    "Titel": "Hotel best\u00E4tigen",
+    "Datum": "2025-05-26T00:00:00",
+    "Beschreibung": "Beschreibung: Buchung im Strandhotel telefonisch oder per E-Mail best\u00E4tigen.",
+    "IsCompleted": false,
+    "Kategorie": "Urlaub"
+  },
+  {
+    "Id": 3,
+    "Titel": "Reisedokumente vorbereiten",
+    "Datum": "2025-05-28T00:00:00",
+    "Beschreibung": "Reisepass, Versicherung, Tickets ausdrucken.",
+    "IsCompleted": false,
+    "Kategorie": "Urlaub"
+  },
+  {
+    "Id": 4,
+    "Titel": "Koffer packen",
+    "Datum": "2025-06-30T00:00:00",
+    "Beschreibung": "Kleidung, Kosmetik, Medikamente einpacken.",
+    "IsCompleted": false,
+    "Kategorie": "Urlaub"
+  },
+  {
+    "Id": 5,
+    "Titel": "Fenster putzen",
+    "Datum": "2025-05-24T00:00:00",
+    "Beschreibung": "Alle Fenster in der Wohnung gr\u00FCndlich reinigen.",
+    "IsCompleted": true,
+    "Kategorie": "Haus"
+  },
+  {
+    "Id": 6,
+    "Titel": "Rasen m\u00E4hen",
+    "Datum": "2025-05-25T00:00:00",
+    "Beschreibung": "Beschreibung: Gartenrasen mit dem M\u00E4her stutzen.",
+    "IsCompleted": false,
+    "Kategorie": "Haus"
+  },
+  {
+    "Id": 7,
+    "Titel": "K\u00FCche reinigen",
+    "Datum": "2025-05-26T00:00:00",
+    "Beschreibung": "Arbeitsfl\u00E4chen, Herd und K\u00FChlschrank putzen.",
+    "IsCompleted": false,
+    "Kategorie": "Haus"
+  },
+  {
+    "Id": 8,
+    "Titel": "M\u00FCll entsorgen",
+    "Datum": "2025-05-27T00:00:00",
+    "Beschreibung": "Restm\u00FCll, Papier und Bioabfall rausbringen.",
+    "IsCompleted": false,
+    "Kategorie": "Haus"
+  },
+  {
+    "Id": 9,
+    "Titel": "Kapitel lesen",
+    "Datum": "2025-05-22T00:00:00",
+    "Beschreibung": "Kapitel 5 im Informatikbuch durcharbeiten.",
+    "IsCompleted": false,
+    "Kategorie": "Studium"
+  },
+  {
+    "Id": 10,
+    "Titel": "\u00DCbungsaufgaben l\u00F6sen",
+    "Datum": "2025-05-23T00:00:00",
+    "Beschreibung": "Aufgaben zur letzten Vorlesung in Java bearbeiten.",
+    "IsCompleted": false,
+    "Kategorie": "Studium"
+  },
+  {
+    "Id": 11,
+    "Titel": "Online-Vorlesung ansehen",
+    "Datum": "2025-05-24T00:00:00",
+    "Beschreibung": "Aufzeichnung der Datenbank-Vorlesung anschauen.",
+    "IsCompleted": false,
+    "Kategorie": "Studium"
+  },
+  {
+    "Id": 12,
+    "Titel": "Zusammenfassung schreiben",
+    "Datum": "2025-05-25T00:00:00",
+    "Beschreibung": "Eigenes Skript zur Wiederholung erstellen.",
+    "IsCompleted": false,
+    "Kategorie": "Studium"
+  },
+  {
+    "Id": 13,
+    "Titel": "E-Mails beantworten",
+    "Datum": "2025-05-22T00:00:00",
+    "Beschreibung": "Wichtige berufliche Nachrichten durchsehen und beantworten.",
+    "IsCompleted": true,
+    "Kategorie": "Arbeit"
+  },
+  {
+    "Id": 14,
+    "Titel": "Projektbericht schreiben",
+    "Datum": "2025-05-23T00:00:00",
+    "Beschreibung": "Wochenbericht f\u00FCr das laufende Projekt vorbereiten.",
+    "IsCompleted": true,
+    "Kategorie": "Arbeit"
+  },
+  {
+    "Id": 15,
+    "Titel": "Online-Meeting vorbereiten",
+    "Datum": "2025-05-24T00:00:00",
+    "Beschreibung": "Pr\u00E4sentation und Unterlagen f\u00FCr das Teammeeting erstellen.",
+    "IsCompleted": false,
+    "Kategorie": "Arbeit"
+  },
+  {
+    "Id": 16,
+    "Titel": "Kundenkontakt pflegen",
+    "Datum": "2025-05-25T00:00:00",
+    "Beschreibung": "Kunden telefonisch \u00FCber Projektfortschritt informieren.",
+    "IsCompleted": false,
+    "Kategorie": "Arbeit"
+  },
+  {
+    "Id": 17,
+    "Titel": "Wochenende planen",
+    "Datum": "2025-05-23T00:00:00",
+    "Beschreibung": "Ausflug oder gemeinsames Essen f\u00FCr Samstag planen.",
+    "IsCompleted": false,
+    "Kategorie": "Familie"
+  },
+  {
+    "Id": 18,
+    "Titel": "Arzttermin buchen",
+    "Datum": "2025-05-24T00:00:00",
+    "Beschreibung": "Kinderarzttermin f\u00FCr Tochter vereinbaren.",
+    "IsCompleted": false,
+    "Kategorie": "Familie"
+  },
+  {
+    "Id": 19,
+    "Titel": "Familienfotos sortieren",
+    "Datum": "2025-05-25T00:00:00",
+    "Beschreibung": "Urlaubsbilder in ein digitales Album \u00FCbertragen.",
+    "IsCompleted": false,
+    "Kategorie": "Familie"
+  },
+  {
+    "Id": 20,
+    "Titel": "Eltern anrufen",
+    "Datum": "2025-05-26T00:00:00",
+    "Beschreibung": "Telefonat mit den Eltern zum Austausch der Woche.",
+    "IsCompleted": false,
+    "Kategorie": "Familie"
+  },
+  {
+    "Id": 21,
+    "Titel": "Fahrradtour machen",
+    "Datum": "2025-05-25T00:00:00",
+    "Beschreibung": "Route durch den Park mit Familie planen und fahren.",
+    "IsCompleted": false,
+    "Kategorie": "Wochenende"
+  },
+  {
+    "Id": 22,
+    "Titel": "Fr\u00FChst\u00FCck vorbereiten",
+    "Datum": "2025-05-26T00:00:00",
+    "Beschreibung": "Br\u00F6tchen kaufen, Tisch decken, Kaffee machen.",
+    "IsCompleted": false,
+    "Kategorie": "Wochenende"
+  },
+  {
+    "Id": 23,
+    "Titel": "Filmabend veranstalten",
+    "Datum": "2025-05-26T00:00:00",
+    "Beschreibung": "Popcorn vorbereiten und Familienfilm ausw\u00E4hlen.",
+    "IsCompleted": false,
+    "Kategorie": "Wochenende"
+  },
+  {
+    "Id": 24,
+    "Titel": "Haushalt erledigen",
+    "Datum": "2025-05-26T00:00:00",
+    "Beschreibung": "W\u00E4sche waschen, Bad reinigen und einkaufen gehen.",
+    "IsCompleted": false,
+    "Kategorie": "Wochenende"
+  }
+]

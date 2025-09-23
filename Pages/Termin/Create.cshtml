@@ -1,0 +1,45 @@
+﻿@page
+@model Todo.Pages.Termin.CreateModel
+@{
+    ViewData["Title"] = "Neuen Termin erstellen";
+}
+
+<div class="main-card">
+    <h2 class="page-title mb-4">Neuen Termin erstellen</h2>
+    <form method="post">
+        <div class="mb-3 form-check form-switch">
+            <input asp-for="Termin.IsCompleted" class="form-check-input" type="checkbox" role="switch" id="isCompletedSwitch" />
+            <label asp-for="Termin.IsCompleted" class="form-check-label" for="isCompletedSwitch">Erledigt</label>
+            <span asp-validation-for="Termin.IsCompleted" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Termin.Kategorie" class="form-label">Kategorie</label>
+            <select asp-for="Termin.Kategorie" class="form-control">
+                <option value="Haus">Haus</option>
+                <option value="Studium">Studium</option>
+                <option value="Arbeit">Arbeit</option>
+                <option value="Familie">Familie</option>
+                <option value="Wochenende">Wochenende</option>
+                <option value="Urlaub">Urlaub</option>
+            </select>
+            <span asp-validation-for="Termin.Kategorie" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Termin.Titel" class="form-label"></label>
+            <input asp-for="Termin.Titel" class="form-control" />
+            <span asp-validation-for="Termin.Titel" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Termin.Datum" class="form-label"></label>
+            <input asp-for="Termin.Datum" class="form-control" type="date" />
+            <span asp-validation-for="Termin.Datum" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Termin.Beschreibung" class="form-label"></label>
+            <textarea asp-for="Termin.Beschreibung" class="form-control" style="height: 400px"></textarea>
+            <span asp-validation-for="Termin.Beschreibung" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-action">Speichern</button>
+        <a asp-page="/Termin/Index" class="btn btn-danger ms-2">Abbrechen</a>
+    </form>
+</div>

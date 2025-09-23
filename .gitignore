@@ -1,0 +1,45 @@
+
+---
+
+###  **.gitignore**
+(angepasst für ASP.NET Core und Visual Studio/VS Code)
+
+```gitignore
+## Build-Artefakte
+bin/
+obj/
+out/
+wwwroot/lib/
+
+## Benutzerbezogene Dateien
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Visual Studio Code
+.vscode/
+.history/
+*.code-workspace
+
+## Betriebssystem
+.DS_Store
+Thumbs.db
+
+## Logs & Temporäres
+*.log
+*.tmp
+*.swp
+*.pid
+
+## Umgebungsdateien & Secrets
+*.env
+secrets.json
+
+## JetBrains Rider
+.idea/
+*.iml
+
+## NuGet
+*.nupkg
+packages/

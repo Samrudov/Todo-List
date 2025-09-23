@@ -1,0 +1,67 @@
+﻿@model Todo.Models.Termin
+@{
+    // Standardfarbe festlegen, falls keine spezifische Farbe in ViewData vorhanden ist
+    var farbe = ViewData["Farbe"]?.ToString() ?? "#ccc";
+}
+
+<div class="col-md-6 col-lg-4">
+    <!-- Link zur Bearbeitungsseite für den Termin -->
+    <a href="@Url.Page("/Termin/Edit", new { id = Model.Id })" class="card-link-wrapper" style="text-decoration:none;">
+        <!-- Karte für den Termin mit dynamischer Farbe und Schatteneffekt bei Hover -->
+        <div class="card task-card @(Model.IsCompleted ? "completed" : "")" style="border-left: 6px solid @farbe; border: 3px solid @farbe; " onmouseover="this.style.borderColor='@farbe'; this.style.boxShadow='0 8px 32px @farbe';" onmouseout="this.style.borderColor='@farbe'; this.style.boxShadow='0 4px 24px rgba(0,0,0,0.35)';">
+            <div class="card-body">
+                <h5 class="card-title">@Model.Titel</h5>
+                <span class="badge mb-2" style="background-color:@farbe">@Model.Kategorie</span>
+
+                <!-- Datum des Termins und verbleibende Zeit -->
+                <h6 class="card-subtitle mb-2 text-muted">
+                    @Model.Datum.ToString("dd.MM.yyyy")
+                    @{
+                        var rest = Model.Datum - DateTime.Now;
+                        if (!Model.IsCompleted)
+                        {
+                            if (rest.TotalSeconds > 0)
+                            {
+                                <span style="margin-left:1em; color:#ff9800;">
+                                    (Noch @((int)rest.TotalHours) St. @rest.Minutes Min.)
+                                </span>
+                            }
+                            else
+                            {
+                                <span style="margin-left:1em; color:#e53935;">
+                                    (Die Zeit ist um)
+                                </span>
+                            }
+                        }
+                    }
+                </h6>
+                <p class="card-text">@Model.Beschreibung</p>
+                <!-- Statusanzeige: Erledigt oder Offen -->
+                <div class="mb-2">
+                    <span class="badge @(Model.IsCompleted ? "text-bg-info" : "text-bg-warning")">
+                        @if (Model.IsCompleted)
+                        {
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Erledigt</span>
+                        }
+                        else
+                        {
+                            <span>Offen</span>
+                        }
+                    </span>
+                </div>
+                <!-- Bearbeiten-Button -->
+                <a class="btn btn-action" asp-page="/Termin/Edit" asp-route-id="@Model.Id">
+                    <i class="bi bi-pencil"></i> Bearbeiten
+                </a>
+
+                <!-- Löschen-Formular mit Sicherheitsabfrage -->
+                <form method="post" asp-page-handler="Delete" asp-route-id="@Model.Id" style="display:inline;" onsubmit="return confirm('Wollen Sie diesen Termin wirklich entfernen?');">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Löschen
+                    </button>
+                </form>
+            </div>
+        </div>
+    </a>
+</div>

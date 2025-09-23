@@ -1,0 +1,167 @@
+﻿@page
+@model Todo.Pages.Termin.IndexModel
+@{
+    // Initialisierung: Titel, Kategorien, Farben und Ansicht
+    ViewData["Title"] = "Terminliste";
+    var kategorien = Model.Termine.Select(t => t.Kategorie).Distinct().OrderBy(k => k).ToList();
+    var farbenDict = KategorieFarben.Farben;
+    var currentView = ViewContext.HttpContext.Request.Query["view"].ToString();
+    if (string.IsNullOrEmpty(currentView))
+    {
+        currentView = "card"; // Standardansicht
+    }
+}
+
+<div class="main-card">
+    <h2 class="page-title mb-4">Terminliste</h2>
+    <!-- Hauptmenü: Neuer Termin, Export, Import -->
+    <div class="mb-3 d-flex gap-2">
+        <a class="btn btn-action" asp-page="/Termin/Create">Neuen Termin erstellen</a>
+        <a class="btn btn-action" asp-page-handler="Export">Export</a>
+        <form method="post" enctype="multipart/form-data" asp-page-handler="Import" class="d-inline">
+            <input type="file" name="importFile" accept=".json" required style="display:none" id="importFileInput" onchange="this.form.submit();" />
+            <button type="button" class="btn btn-action" onclick="document.getElementById('importFileInput').click();">Import</button>
+        </form>
+    </div>
+    <!-- Suchfeld -->
+    <form method="get" class="mb-4">
+        <input type="hidden" name="view" value="@currentView" />
+        <div class="input-group">
+            <input type="text" class="form-control" placeholder="Suchen..." name="filter" value="@Model.Filter" />
+            <button class="btn btn-action" type="submit">Suchen</button>
+            <a href="@Url.Page("/Termin/Index", new { view = currentView })" class="btn btn-danger" title="Filter zurücksetzen">
+                <i class="bi bi-x-lg"></i>
+            </a>
+        </div>
+    </form>
+    <!-- Datumsfilter -->
+    <form method="get" class="mb-4">
+        <input type="hidden" name="view" value="@currentView" />
+        <div class="input-group">
+            <span class="btn btn-action"><i class="bi-calendar-event"></i></span>
+            <input type="date" name="DateFilter" class="form-control" value="@(Model.DateFilter?.ToString("yyyy-MM-dd") ?? "")" />
+            <button type="submit" class="btn btn-action">Filtern</button>
+            <a href="@Url.Page("/Termin/Index", new { view = currentView })" class="btn btn-danger" title="Filter zurücksetzen">
+                <i class="bi bi-x-lg"></i>
+            </a>
+        </div>
+    </form>
+
+
+    <br />
+
+    <!-- Kategorienfilter -->
+    <div class="kategorien-buttons">
+    <a class="btn @(string.IsNullOrEmpty(Model.KategorieFilter) ? "btn btn-action" : "btn-outline-primary")"
+   asp-page="/Termin/Index" asp-route-KategorieFilter="" asp-route-view="@currentView">
+    Alle
+    </a>
+
+@foreach (var k in kategorien)
+{
+    var farbe = farbenDict.ContainsKey(k) ? farbenDict[k] : "#ccc";
+    var isActive = Model.KategorieFilter == k;
+    var btnClass = isActive ? "btn text-white" : "btn btn-outline-secondary";
+
+    <a class="@btnClass"
+       style="background-color:@(isActive ? farbe : "transparent"); border-color:@farbe; color:@(isActive ? "white" : farbe);"
+       asp-page="/Termin/Index"
+       asp-route-KategorieFilter="@k"
+       asp-route-view="@currentView">
+        @k
+    </a>
+}
+    </div>
+    <!-- Sortierung und Ansichtsauswahl -->
+  @{
+    var currentSort = Model.SortOrder ?? "date_asc";
+}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <!-- Sortierbuttons -->
+        <div class="btn-group mx-auto" role="group" aria-label="Sortierung">
+            <a asp-page="./Index"
+               asp-route-SortOrder="date_asc"
+               asp-route-view="@currentView"
+               class="btn btn-action @(currentSort == "date_asc" ? "btn-success" : "btn-outline-secondary")">
+                Datum ↑
+            </a>
+            <a asp-page="./Index"
+               asp-route-SortOrder="date_desc"
+               asp-route-view="@currentView"
+               class="btn btn-action @(currentSort == "date_desc" ? "btn-success" : "btn-outline-secondary")">
+                Datum ↓
+            </a>
+        </div>
+
+        <!-- Ansichtsauswahl -->
+        <div class="btn-group" role="group" aria-label="Ansicht umschalten">
+            <a class="btn btn-outline-success @(currentView == "card" ? "active" : "")"
+               asp-page="./Index" asp-route-view="card" asp-route-filter="@Model.Filter">
+                <i class="bi bi-grid-fill"></i>
+            </a>
+            <a class="btn btn-outline-success @(currentView == "table" ? "active" : "")"
+               asp-page="./Index" asp-route-view="table" asp-route-filter="@Model.Filter">
+                <i class="bi bi-table"></i>
+            </a>
+        </div>
+    </div>
+    <!-- Kartenansicht -->   <!-- Tabellenansicht -->
+    @if (currentView == "card")
+    {
+        <div class="row g-3">
+            @foreach (var termin in Model.Termine)
+            {
+                var farbe = farbenDict.ContainsKey(termin.Kategorie) ? farbenDict[termin.Kategorie] : "#ccc";
+                ViewData["Farbe"] = farbe;
+                <partial name="_TerminCard" model="termin" view-data="ViewData" />
+            }
+        </div>
+    }
+ 
+    else if (currentView == "table")
+    {
+        <table class=" table-custom" style="width: 100%;">
+            <thead>
+                <tr>
+                    <th>Titel</th>
+                    <th>Beschreibung</th>
+                    <th>Datum</th>
+                    <th>Kategorie</th>
+                    <th style="width: 80px"> Status</th>
+                    <th>Aktionen</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var termin in Model.Termine)
+                {
+                    var farbe = farbenDict.ContainsKey(termin.Kategorie) ? farbenDict[termin.Kategorie] : "#ccc";
+                
+                    <tr>
+                        <td>@termin.Titel</td>
+                        <td style="width: 450px">@termin.Beschreibung</td>
+                        <td>@termin.Datum.ToString("dd.MM.yyyy")</td>
+                        <td style="color:@farbe; font-weight:bold;">
+                            @termin.Kategorie
+                        </td>
+                        <td>
+                            <span class="badge @(termin.IsCompleted ? "text-bg-info" : "text-bg-warning")">
+                                @(termin.IsCompleted ? "Erledigt" : "Offen")
+                            </span>
+                        </td>
+                        <td>
+                            <a class="btn btn-action" asp-page="/Termin/Edit" asp-route-id="@termin.Id"><i class="bi bi-pencil"></i>Bearbeiten</a>
+                            <form method="post" asp-page-handler="Delete" asp-route-id="@termin.Id" style="display:inline;" onsubmit="return confirm('Wollen Sie diesen Termin wirklich entfernen?');">
+                                <input type="hidden" name="view" value="@currentView" />
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="bi bi-trash"></i> Löschen
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+</div>
+</div>
